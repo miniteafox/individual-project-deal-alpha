@@ -729,6 +729,27 @@
       #direction{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;color:#08695f;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
     #direction span{background:#edf7f4;padding:5px 10px;border-radius:5px}
     #direction[hidden]{display:none}
+    #memo{margin:18px 0;line-height:1.75;scroll-margin-top:90px}
+    #memo h3{margin:0 0 6px;font-size:16px}
+    #memo p{margin:5px 0;font-size:14px;line-height:1.8}
+    #memo .conclusion{background:#e9f6f3;padding:15px 20px;border-radius:10px;margin:16px 0}
+    #memo .conclusion b{font-size:19px}
+    #memo .review{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin:16px 0}
+    #memo .review>div{border-top:1px solid #d7e1e3;padding-top:12px;break-inside:avoid}
+    #memo .stress{display:grid;grid-template-columns:7em 1fr 7em;gap:8px;font-size:13px;align-items:center;margin:6px 0}
+    #memo .stress i{background:linear-gradient(to right,#eef2f2 49.5%,#86959b 49.5% 50.5%,#eef2f2 50.5%);height:10px}
+    #memo .stress b{text-align:right;font-variant-numeric:tabular-nums}
+    #memo .stress em{display:block;height:100%}
+    #memo .note{font-size:12px}
+    #openMemo{color:var(--accent);font-weight:600}
+    @media(max-width:760px){#memo .review{grid-template-columns:1fr}#memo .stress{grid-template-columns:6em 1fr 6em;font-size:12px}}
+    @media print{
+      @page{size:A4;margin:14mm}
+      body,main,#memo{background:white!important;padding:0!important;margin:0!important;border:none!important;box-shadow:none!important;print-color-adjust:exact}
+      body>header,#simulation>:not(#results),#results>:not(#memo),#memo button,#archive{display:none!important}
+      #memo .review{grid-template-columns:1fr 1fr;gap:12px 20px}
+      #memo p{font-size:12px}#memo .stress{font-size:11px}
+    }
   </style>
   <header>
     <nav>
@@ -745,7 +766,7 @@
   <main id="simulation">
     <div class="title">
       <h1>双公司并购模拟</h1>
-      <p id="coverage"></p>
+      <p id="coverage"></p><button id="openMemo">查看并购可行性报告 ↓</button>
     </div>
     <section class="box">
       <form class="form" id="form">
@@ -816,6 +837,20 @@
           <small id="heatUnit"></small>
         </section>
       </div>
+      <section class="box" id="memo">
+        <div class="between"><h2>并购可行性分析报告</h2><button onclick="window.print()">打印 / 保存 PDF</button></div>
+        <p class="note" id="memoMeta"></p>
+        <div class="conclusion"><b id="verdict"></b><p id="reason"></p></div>
+        <div class="review">
+          <div><h3>01　经营现金流与协同门槛</h3><p id="econ"></p><p id="threshold"></p></div>
+          <div><h3>02　三年净增量压力测试 · 亿元</h3><div id="stress"></div><p class="note" id="stressNote"></p></div>
+          <div><h3>03　行业匹配与潜在优势</h3><p id="fit"></p><p id="advantages"></p></div>
+          <div><h3>04　整合难点与潜在劣势</h3><p id="weak"></p><p id="integration"></p></div>
+          <div><h3>05　资金与偿债能力</h3><p id="debt"></p></div>
+          <div><h3>06　执行条件与尽调重点</h3><p id="checks"></p></div>
+        </div>
+        <p class="note" id="memoLimit"></p>
+      </section>
       <details class="box">
         <summary>数据来源、预测方法和适用范围</summary>
         <p id="sources"></p>
@@ -1134,8 +1169,53 @@
         amount(state.scale) +
         " 亿元。";
     }
+    el("openMemo").onclick = () => {
+      if (el("results").hidden) run();
+      if (!el("results").hidden) el("memo").scrollIntoView({behavior:"smooth"});
+    };
+    function feasibility(future) {
+      const {pair:[a,b],base,scale,year} = state;
+      const [x,y] = [a.reports[base],b.reports[base]];
+      const same = a.industry === b.industry;
+      const annual = scale*synergy, spend = scale*cost, net = scale*(3*synergy-cost);
+      const total = future.reduce((v,r)=>v+r.cash,0);
+      const downside = Math.min(annual,annual/2);
+      const tests = [["当前假设",net],["正协同减半",3*downside-spend],
+        ["成本超支20%",3*annual-1.2*spend],["两项同时发生",3*downside-1.2*spend]];
+      const stress = tests[3][1];
+      const put = (id,msg)=>el(id).textContent=msg;
+      const pct = n => amount(n*100)+"%";
+      const baseline = synergy===0 && cost===0;
+      put("memoMeta",a.name+" 拟收购 "+b.name+"　·　假设交割日 "+el("date").value+"　·　预测期 "+(year+1)+"—"+(year+3)+" 年");
+      put("verdict",baseline?"基准情景尚未计入协同与整合成本":net<0?"三年内协同不足以覆盖整合成本":net===0?"三年经营增量恰好持平":stress<=0?"经营增量为正，但对假设敏感":"组合压力下仍有正向经营增量");
+      put("reason",baseline?"两家公司的现金流直接相加，无法据此判断合并收益。点击上方热力图，选择年协同和首年整合成本后，本报告会自动重算。":
+        "按目标公司基年资产的 "+synergy+"% 计年协同、"+cost+"% 计首年整合成本，三年较独立经营合计变化 "+signed(net)+" 亿元。"+
+        (net<0?"需额外改善 "+amount(-net/3)+" 亿元的年均现金流才能持平。":net===0?"任何额外整合支出都可能使增量转负。":stress<=0?"先核实节约金额和整合预算，再评估交易价格。":"可进一步核实交易对价和融资安排。"));
+      put("econ","双方独立经营的三年预测合计为 "+amount(total-net)+" 亿元。计入每年 "+signed(annual)+" 亿元协同和一次性 "+amount(spend)+" 亿元成本后，合计为 "+amount(total)+" 亿元。首年相对独立经营变化 "+signed(future[0].extra)+" 亿元。");
+      put("threshold","要在三年内覆盖整合成本，年均协同至少为 "+amount(spend/3)+" 亿元，约占标的基年资产的 "+amount(cost/3)+"%。"+(future.some(r=>r.cash<0)?"有年度经营现金流为负，需另做流动性测算。":""));
+      const cap=Math.max(...tests.map(t=>Math.abs(t[1])))||1;
+      el("stress").replaceChildren();
+      for (const [name,v] of tests) {
+        const row=document.createElement("div"),track=document.createElement("i"),bar=document.createElement("em"),val=document.createElement("b");
+        row.className="stress";
+        bar.style.width=50*Math.abs(v)/cap+"%";
+        bar.style.marginLeft=50+50*Math.min(v,0)/cap+"%";
+        bar.style.background=v<0?"#b3523b":"#00786e";
+        val.textContent=signed(v);
+        track.append(bar); row.append(name,track,val);el("stress").append(row);
+      }
+      put("stressNote","中线为零。仅削减正协同，负协同保持不变。超支按原成本的 20% 追加。"+(baseline?"当前两项均为零，压力测试不产生差异。":""));
+      put("fit",a.name+"（"+a.industry+"）与"+b.name+"（"+b.industry+"）"+(same?"属于同一归档行业。需进一步确认产品和客户是否重叠。":"归档行业不同。仅凭行业分类无法确定双方是否存在上下游关系。"));
+      put("advantages",same?(a.industry.includes("半导体")?"可比较两家工厂的设备利用率、封测工序与客户认证清单。若订单可以跨厂调配，可能减少闲置产能及重复购置。":"可从共同供应商和重叠销售区域入手，按采购合同和渠道费用核算可节省的现金支出。"):"若双方能够共享渠道，可通过客户名单和试销订单估计新增回款，并扣除获客与履约成本。");
+      put("weak",same?"业务重叠也可能带来内部竞争。应核实客户是否会因供应商集中而分流订单，并估算团队整合和人员留任成本。":"跨行业管理可能增加沟通和系统改造成本。先核对双方结算周期、技术标准和核心团队留任条件。");
+      put("integration",b.name+"基年资产相当于"+a.name+"的 "+pct(y.assets/x.assets)+"。"+(y.assets>=x.assets?"标的规模不小于收购方，需明确管理权限和分阶段交接安排。":"应核对系统迁移与业务停顿损失是否包含在整合预算中。"));
+      put("debt",base+" 年末，"+a.name+"和"+b.name+"的资产负债率分别为 "+pct(x.x[2])+" 和 "+pct(y.x[2])+"。收购方基年经营现金流为 "+amount(x.cash)+" 亿元。"+(x.cash>0?"首年整合支出相当于该金额的 "+pct(spend/x.cash)+"。":"需确认外部资金来源。")+"还需取得可动用现金、债务到期表和融资报价，才能判断支付能力。");
+      put("checks",(same?"按产品和地区核对市场份额，评估竞争审查风险。":"核实标的行业资质、许可延续及技术授权条件。")+"逐项检查股东表决安排、审批要求和关键合同中的控制权变更条款。为每项协同指定负责人、兑现时间与核验凭据。");
+      put("memoLimit","依据项目归档年报与单公司预测生成。行业采用归档分类。三年增量未折现，未计交易对价、资本开支和融资成本，不能据此判断交易净现值或成交概率。"+(year+3-base>=5?"末年预测距基年五年，该期限回测未优于简单基准。":""));
+    }
     function update() {
       const future = scenario().filter((d) => d.y > state.year);
+      feasibility(future);
       const metric = (id, n) => {
         el(id).textContent = n;
         const unit = document.createElement("span");
