@@ -726,6 +726,9 @@
         flex-basis: 100%;
       }
     }
+      #direction{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;color:#08695f;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+    #direction span{background:#edf7f4;padding:5px 10px;border-radius:5px}
+    #direction[hidden]{display:none}
   </style>
   <header>
     <nav>
@@ -884,6 +887,7 @@
             <h2 id="deal-title"></h2>
             <span id="outcome"></span>
           </div>
+          <div id="direction"></div>
           <div id="milestones"><span id="announced"></span><i></i><span id="resolved"></span></div>
           <div id="headline-data"></div>
           <p id="deal-note" class="note"></p>
@@ -1368,6 +1372,20 @@
       IBM: "国际商业机器",
     };
     for (const deal of deals) {
+      // Only these archives encode the buyer first. News and disclosures do not.
+      if (["classic","global","china","directory","vendor"].includes(deal.group)) {
+        const split = deal.title.includes(" · ") ? " · " : "收购";
+        const i = deal.title.indexOf(split);
+        if (i > 0) {
+          const buyer = deal.title.slice(0,i).trim();
+          const target = deal.title.slice(i + split.length).trim();
+          if (buyer && target) {
+            deal.parties = [buyer,target];
+            const verb = deal.group === "vendor" ? " → " : finished.includes(deal.result) ? " 收购 " : " 拟收购 ";
+            deal.title = buyer + verb + target;
+          }
+        }
+      }
       deal.curves ??= [];
       const names = [
         deal.title,
@@ -1455,7 +1473,7 @@
         const button = document.createElement("button");
         button.textContent = deal.title;
         const caption = document.createElement("small");
-        caption.textContent = deal.start + " · " + deal.result + (deal.curves.length ? " · 有行情" : "");
+        caption.textContent = deal.start + " · " + (deal.group === "vendor" ? "平台待核 · " : "") + deal.result + (deal.curves.length ? " · 有行情" : "");
         button.append(caption);
         button.value = deal.id;
         button.onclick = () => selectDeal(deal);
@@ -1495,6 +1513,15 @@
         button.setAttribute("aria-pressed", button.value === deal.id);
       const classic = deal.group === "classic";
       el("deal-title").textContent = deal.title;
+      const roles = el("direction");
+      roles.replaceChildren();
+      const labels = deal.group === "vendor" ? ["收购方（待核）","交易标的（待核）"] : ["收购方","交易标的"];
+      if (deal.parties) deal.parties.forEach((party,i) => {
+        const tag = document.createElement("span");
+        tag.textContent = labels[i] + "　" + party;
+        roles.append(tag);
+      });
+      else roles.textContent = deal.group === "disclosure" ? "仅有披露主体，收购方及标的待核实" : "交易方向待核实，双方顺序不代表买卖方向";
       el("outcome").textContent = deal.result;
       el("outcome").classList.toggle("stopped", stopStatuses.includes(deal.result));
       el("outcome").classList.toggle(
