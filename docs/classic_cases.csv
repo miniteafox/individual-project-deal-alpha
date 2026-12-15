@@ -1,0 +1,21 @@
+case_id,case_name,perspective,sample_role,company_name,ticker,data_ticker,benchmark,currency,announce_date,complete_date,deal_status,deal_value_usd_bn,premium_pct,ev_ebitda,cash_pct,competing_bid,strategic_type,antitrust_challenge,review_months,date_confidence,feature_status,source_note
+WBD_PARAMOUNT,派拉蒙天舞收购华纳兄弟探索,target,主角,Warner Bros. Discovery,WBD,WBD,^GSPC,USD,2026-02-27,2026-10-06,completed,81,26.3,7.5,100,1,横向,1,7,日,已核,交易规模统一取810亿美元股权价值（1100亿美元为企业价值）；事件日取最终合并协议公告日2026-02-27；溢价率=31/24.54-1（未受影响价）；EV/EBITDA为协同后2026E口径
+WBD_PARAMOUNT,派拉蒙天舞收购华纳兄弟探索,acquirer,主角,Paramount Skydance,PSKY,PSKY,^GSPC,USD,2026-02-27,2026-10-06,completed,81,26.3,7.5,100,1,横向,1,7,日,已核,交易规模统一取810亿美元股权价值；PSKY自2025-08-07起有行情，事件日前约140个交易日；更名前的PARAA序列另存备用；原PARA代码已被其他公司复用，不可用
+MSFT_ATVI,微软收购动视暴雪,target,历史,Activision Blizzard,ATVI,ATVI,^GSPC,USD,2022-01-18,2023-10-13,completed,68.7,45.3,19.0,100,0,横向,1,21,日,已核,95美元/股全现金；FTC起诉与CMA否决；溢价率=95/65.39-1
+MSFT_ATVI,微软收购动视暴雪,acquirer,历史,Microsoft,MSFT,MSFT,^GSPC,USD,2022-01-18,2023-10-13,completed,68.7,45.3,19.0,100,0,横向,1,21,日,已核,
+MUSK_TWTR,马斯克收购推特,target,历史,Twitter,TWTR,TWTR,^GSPC,USD,2022-04-25,2022-10-27,completed,44.0,20.2,,100,0,横向,0,6,日,部分待核,54.20美元/股；4-14发出要约、4-25董事会接受；溢价率=54.20/45.08-1；EV/EBITDA待核
+MUSK_TWTR,马斯克收购推特,acquirer,历史,Tesla,TSLA,TSLA,^GSPC,USD,2022-04-25,2022-10-27,completed,44.0,20.2,,100,0,横向,0,6,日,部分待核,收购主体为马斯克个人，以TSLA作收购方视角代理
+AVGO_VMW,博通收购VMware,target,历史,VMware,VMW,VMW,^GSPC,USD,2022-05-26,2023-11-22,completed,61.0,40.6,,50,0,横向,1,18,日,部分待核,140美元/股，现金与换股各半；溢价率=140/99.55-1；EV/EBITDA待核
+AVGO_VMW,博通收购VMware,acquirer,历史,Broadcom,AVGO,AVGO,^GSPC,USD,2022-05-26,2023-11-22,completed,61.0,40.6,,50,0,横向,1,18,日,部分待核,
+TTWO_ZNGA,Take-Two收购Zynga,target,历史,Zynga,ZNGA,ZNGA,^GSPC,USD,2022-01-10,2022-05-23,completed,12.7,42.3,,50,0,横向,0,4,日,部分待核,9.86美元/股（3.50现金+6.36股票）；溢价率=9.86/6.93-1
+TTWO_ZNGA,Take-Two收购Zynga,acquirer,历史,Take-Two Interactive,TTWO,TTWO,^GSPC,USD,2022-01-10,2022-05-23,completed,12.7,42.3,,50,0,横向,0,4,日,部分待核,
+DIS_FOX,迪士尼收购21世纪福克斯,target,历史,Twenty-First Century Fox,FOXA,FOXA,^GSPC,USD,2017-12-14,2019-03-20,completed,52.4,,,0,0,横向,0,15,日,部分待核,预测特征取2017-12-14首次公告的524亿美元全股票方案；2018-06修订为713亿美元、约50%现金属于事后信息，不回填；FOXA行情自2019-03-19起，事件日无数据
+DIS_FOX,迪士尼收购21世纪福克斯,acquirer,历史,Disney,DIS,DIS,^GSPC,USD,2017-12-14,2019-03-20,completed,52.4,,,0,0,横向,0,15,日,部分待核,预测特征取2017-12-14首次公告的524亿美元全股票方案；2018-06修订为713亿美元、约50%现金属于事后信息，不回填；溢价率与EV/EBITDA待核
+T_TWX,AT&T收购时代华纳,target,历史,Time Warner,TWX,TWX,^GSPC,USD,2016-10-22,2018-06-14,completed,85.4,20.1,,50,0,垂直,1,19,日,部分待核,107.50美元/股（53.75现金+53.75股票）；DOJ于2017-11起诉；溢价率=107.50/89.48-1
+T_TWX,AT&T收购时代华纳,acquirer,历史,AT&T,T,T,^GSPC,USD,2016-10-22,2018-06-14,completed,85.4,20.1,,50,0,垂直,1,19,日,部分待核,
+CMCSA_SKY,康卡斯特收购Sky,target,历史,Sky plc,SKY,,^FTSE,GBP,2018-04-25,2018-10-09,completed,31.0,,,100,1,垂直,0,6,日,部分待核,交易规模取2018-04-25正式初始报价310亿美元（£12.50/股）；康卡斯特于2018-09拍卖中标、10-09成为多数股东；最终£17.28报价属于事后信息；LSE:SKY免费行情源不可得，仅保留收购方视角
+CMCSA_SKY,康卡斯特收购Sky,acquirer,历史,Comcast,CMCSA,CMCSA,^GSPC,USD,2018-04-25,2018-10-09,completed,31.0,,,100,1,垂直,0,6,日,部分待核,交易规模取2018-04-25正式初始报价310亿美元（£12.50/股）；康卡斯特于2018-09拍卖中标、10-09成为多数股东；最终£17.28报价属于事后信息；溢价率与EV/EBITDA待核
+NVDA_ARM,英伟达收购Arm（失败）,acquirer,历史,NVIDIA,NVDA,NVDA,^GSPC,USD,2020-09-13,2022-02-08,terminated,40.0,,,36,0,垂直,1,17,日,部分待核,Arm当时为软银私有标的，无目标方行情；官方披露120亿美元现金（含签约时20亿美元）与215亿美元股票；cash_pct=12/(12+21.5)约为36%，不含或有对价；2022-02终止
+XOM_PXD,埃克森美孚收购先锋自然资源,target,历史,Pioneer Natural Resources,PXD,PXD,^GSPC,USD,2023-10-11,2024-05-03,completed,59.5,12.0,6.5,0,0,横向,1,7,日,部分待核,253美元/股全股票；溢价率=253/225.91-1；FTC附条件同意
+XOM_PXD,埃克森美孚收购先锋自然资源,acquirer,历史,Exxon Mobil,XOM,XOM,^GSPC,USD,2023-10-11,2024-05-03,completed,59.5,12.0,6.5,0,0,横向,1,7,日,部分待核,
+AMZN_MGM,亚马逊收购米高梅,acquirer,历史,Amazon,AMZN,AMZN,^GSPC,USD,2021-05-26,2022-03-17,completed,8.45,,,100,0,垂直,0,10,日,部分待核,米高梅为私有标的，无目标方行情；84.5亿美元全现金
