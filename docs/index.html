@@ -190,6 +190,7 @@
       grid-template-columns: repeat(3, 1fr);
       padding: 18px 0;
     }
+    .cards article {text-align:center}
     article {
       padding: 0 24px;
       min-width: 0;
@@ -743,7 +744,14 @@
     #memo .note{font-size:12px}
     #openMemo{color:var(--accent);font-weight:600}
     @media(max-width:760px){#memo .review{grid-template-columns:1fr}#memo .stress{grid-template-columns:6em 1fr 6em;font-size:12px}}
+    #memo summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px;list-style:none}
+    #memo summary::-webkit-details-marker{display:none}
+    #memoAction{color:var(--accent);font-size:14px;white-space:nowrap}
+    #memoAction::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin:0 4px 0 10px}
+    #memo[open] #memoAction::after{transform:rotate(225deg)}
+    #memo .between{margin-top:12px;flex-wrap:wrap}
     @media print{
+      #memoAction{display:none}
       @page{size:A4;margin:14mm}
       body,main,#memo{background:white!important;padding:0!important;margin:0!important;border:none!important;box-shadow:none!important;print-color-adjust:exact}
       body>header,#simulation>:not(#results),#results>:not(#memo),#memo button,#archive{display:none!important}
@@ -766,7 +774,7 @@
   <main id="simulation">
     <div class="title">
       <h1>双公司并购模拟</h1>
-      <p id="coverage"></p><button id="openMemo">查看并购可行性报告 ↓</button>
+      <p id="coverage"></p><button id="openMemo" aria-controls="memo" aria-expanded="false">查看并购可行性报告 ↓</button>
     </div>
     <section class="box">
       <form class="form" id="form">
@@ -837,9 +845,9 @@
           <small id="heatUnit"></small>
         </section>
       </div>
-      <section class="box" id="memo">
-        <div class="between"><h2>并购可行性分析报告</h2><button onclick="window.print()">打印 / 保存 PDF</button></div>
-        <p class="note" id="memoMeta"></p>
+      <details class="box" id="memo">
+        <summary><h2>并购可行性分析报告</h2><span id="memoAction">展开</span></summary>
+        <div class="between"><p class="note" id="memoMeta"></p><button onclick="window.print()">打印 / 保存 PDF</button></div>
         <div class="conclusion"><b id="verdict"></b><p id="reason"></p></div>
         <div class="review">
           <div><h3>01　经营现金流与协同门槛</h3><p id="econ"></p><p id="threshold"></p></div>
@@ -850,7 +858,7 @@
           <div><h3>06　执行条件与尽调重点</h3><p id="checks"></p></div>
         </div>
         <p class="note" id="memoLimit"></p>
-      </section>
+      </details>
       <details class="box">
         <summary>数据来源、预测方法和适用范围</summary>
         <p id="sources"></p>
@@ -1169,9 +1177,17 @@
         amount(state.scale) +
         " 亿元。";
     }
+    el("memo").ontoggle = () => {
+      const open = el("memo").open;
+      el("memoAction").textContent = open ? "收起" : "展开";
+      el("openMemo").setAttribute("aria-expanded", String(open));
+    };
     el("openMemo").onclick = () => {
       if (el("results").hidden) run();
-      if (!el("results").hidden) el("memo").scrollIntoView({behavior:"smooth"});
+      if (!el("results").hidden) {
+        el("memo").open = true;
+        el("memo").scrollIntoView({behavior:"smooth"});
+      }
     };
     function feasibility(future) {
       const {pair:[a,b],base,scale,year} = state;
