@@ -191,6 +191,8 @@
       padding: 18px 0;
     }
     .cards article {text-align:center}
+    .cards strong {white-space:nowrap}
+    .cards strong span {font-size:12px;margin-left:4px}
     article {
       padding: 0 24px;
       min-width: 0;
@@ -389,7 +391,7 @@
       .cards article {padding: 0 3px; overflow-wrap: anywhere}
       .cards small {display:block;font-size:clamp(10px,2.7vw,13px);line-height:1.5;text-wrap:balance}
       .cards strong {font-size:clamp(15px,4.2vw,23px);letter-spacing:-.4px}
-      .cards strong span {display:block;margin:0;font-size:11px;letter-spacing:0}
+      .cards strong span {display:inline;margin-left:3px;font-size:clamp(9px,2.4vw,11px);letter-spacing:0}
       .cards small:first-child {min-height:3em;display:grid;align-items:center}
       .between {
         gap: 8px;
@@ -1240,8 +1242,19 @@
       el("period").textContent = future[0].y + " — " + future[2].y + " 年，未折现";
       metric("delta", signed((3 * synergy - cost) * state.scale));
       el("assumptions").textContent = "年协同 " + synergy + "% · 整合成本 " + cost + "%";
+      fitMetrics();
       draw();
     }
+    function fitMetrics() {
+      for (const value of document.querySelectorAll(".cards strong")) {
+        value.style.fontSize = "";
+        if (!value.clientWidth) continue;
+        let size = parseFloat(getComputedStyle(value).fontSize);
+        while (value.scrollWidth > value.clientWidth && size > 9)
+          value.style.fontSize = (--size) + "px";
+      }
+    }
+    new ResizeObserver(fitMetrics).observe(document.querySelector(".cards"));
     const canvas = el("line"),
       tip = el("tooltip");
     const colors = ["#007a6d", "#4768c1", "#bd781d", "#8a9ba4"];
