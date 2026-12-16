@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGNvbG9yPSIjMTAyOTQ1IiBmaWxsPSIjMTAyOTQ1Ij48cGF0aCBkPSJNMTAgNkg0OVE4MCA2IDkyIDQwTDY5IDYxUTY1IDMwIDQ1IDMwSDM0VjU0TDEwIDc2WiIvPjxwYXRoIGZpbGw9IiMwMDk4ODciIGQ9Ik0xMCA5NEwzNiA3MEg0OEM2MiA3MCA3MSA1OSA5NCAzOFExMDEgOTQgNDkgOTRaIi8+PHBhdGggZmlsbD0iIzAwNjM2ZCIgZD0iTTY5IDYxTDkyIDQwTDg2IDI5WiIvPjwvc3ZnPg=="><title>Deal Alpha · 检验说明</title><style>body{font:16px/1.8 system-ui;color:#102945;max-width:860px;margin:30px auto;padding:0 5%}h1{font-size:24px}h2{font-size:20px}a{color:#007268}table{display:block;overflow:auto;border-collapse:collapse;white-space:nowrap}th,td{padding:8px 14px;border-bottom:1px solid #dde8ea}th{background:#e9f6f3}</style><a href="models.html">← 返回模型检验</a><h1>Deal Alpha 第六轮模型检验</h1>
+<p>扩充样本后，预设的行业校正组合没有超过第三轮固定组合。后续试验的等权混合在全样本中误差略低，优势集中于增补记录。并购后经营比率已有单独的滚动检验，目前无法由此确定实际协同收益。</p>
+<h2>独立经营现金流</h2>
+<p>平均绝对误差按基年总资产折算为百分点，越低越好。第三轮固定组合为原版回归、历史均值和中位数按 50%、25%、25% 加权。行业校正组合把原回归替换为分年重训、按行业校正的 Huber。探索性等权混合将第三轮固定组合与绝对误差梯度提升各取一半。此试验在看到第一次回测后增加，未做多重比较校正。</p>
+<table>
+<thead>
+<tr>
+<th>期限</th>
+<th style="text-align: right;">组数</th>
+<th style="text-align: right;">第三轮固定</th>
+<th style="text-align: right;">行业校正组合</th>
+<th style="text-align: right;">等权混合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一年</td>
+<td style="text-align: right;">2,937</td>
+<td style="text-align: right;">5.126</td>
+<td style="text-align: right;">5.217</td>
+<td style="text-align: right;">5.056</td>
+</tr>
+<tr>
+<td>第二年</td>
+<td style="text-align: right;">1,734</td>
+<td style="text-align: right;">6.154</td>
+<td style="text-align: right;">6.271</td>
+<td style="text-align: right;">6.118</td>
+</tr>
+<tr>
+<td>第三年</td>
+<td style="text-align: right;">1,018</td>
+<td style="text-align: right;">7.214</td>
+<td style="text-align: right;">7.335</td>
+<td style="text-align: right;">7.169</td>
+</tr>
+<tr>
+<td>两年累计</td>
+<td style="text-align: right;">1,734</td>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">10.213</td>
+<td style="text-align: right;">9.867</td>
+</tr>
+<tr>
+<td>三年累计</td>
+<td style="text-align: right;">1,018</td>
+<td style="text-align: right;">16.156</td>
+<td style="text-align: right;">16.535</td>
+<td style="text-align: right;">15.903</td>
+</tr>
+</tbody>
+</table>
+<p>同一组公司和年份上，等权混合的三年累计 MAE 降低约 1.57%。按公司重抽的差值 95% 区间为 [−0.608, +0.101] 个百分点。原 315 组上误差由 14.714 升至 15.243，增补 703 组由 16.803 降至 16.199。分组是记录层面的，可能有相同企业。最近可观察完整三年的 2022 年模拟中，混合模型误差反而高 0.377 个百分点。旧报告中的 14.714 与这次全部样本上的 16.156 对应不同人群和年份。</p>
+<p>每年 7 月 1 日模拟，第一年指模拟年份之后的首个完整财年。仅以第五轮严格记录评价，按历史归档排除疑似交易窗口。未发现记录无法证明其未并购。为训练早期模型，允许较早且公告覆盖较稀疏的记录参与训练。仅用严格记录训练时，能完整出三年预测的 489 组里，行业校正组合误差 15.32，含早年记录为 14.46，固定组合为 13.79。基于归档行业回看仍有分类变化及幸存者偏差。</p>
+<h2>并购后表现</h2>
+<p>平台记录分别按收购方、结果财年和期限去重，保留最早公告。每一期间单独预测收购方合并经营现金流占结果年末资产的比率。每个公告年仅使用元旦前已有至少 60 条可观察结果的同期限训练数据。较早的交易可参与后续训练，未必能生成自身样本外预测。因而第一年的 1,083 组平台记录去重后有 1,023 组，其中 614 组可回测。预测仅用公告前收购方财务数据，未使用实际完成日期、未来资产或标的未来业绩作特征。期限按平台进度更新日近似，完成与否及实际结果年份由事后确定。</p>
+<table>
+<thead>
+<tr>
+<th>期限</th>
+<th style="text-align: right;">可回测组数</th>
+<th style="text-align: right;">沿用公告前比率</th>
+<th style="text-align: right;">公司与训练市场中位数各半</th>
+<th style="text-align: right;">行业校正回归</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一年</td>
+<td style="text-align: right;">614</td>
+<td style="text-align: right;">5.96</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">4.63</td>
+</tr>
+<tr>
+<td>第二年</td>
+<td style="text-align: right;">422</td>
+<td style="text-align: right;">5.75</td>
+<td style="text-align: right;">4.44</td>
+<td style="text-align: right;">4.37</td>
+</tr>
+<tr>
+<td>第三年</td>
+<td style="text-align: right;">218</td>
+<td style="text-align: right;">5.65</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">4.49</td>
+</tr>
+</tbody>
+</table>
+<p>单位为比率的百分点，分母与独立经营检验不同。相对沿用公告前比率，三个期限的误差都有下降。与各半基准相比，三个期限的公司重抽差值区间都包含零。此处只检验已完成交易的收购方表现，未检验成交概率、目标公司独立价值或净现值。</p>
+<h2>同业对照与区间</h2>
+<p>同业配对独立于预测评估，覆盖较早年份。公告前已上市、披露基年报表且基年至结果年末未检出候选交易的同行，按资产对数、现金流资产比、负债率、现金流比率变化和资产对数增长匹配。标准化尺度为 1、0.05、0.20、0.06、0.20，各项距离不超过 1.5，选平方距离最小者。允许重复使用对照公司。</p>
+<p>第一至三年分别匹配 432、335、230 组，收购方相对同行的平均比率变化差为 −0.85、−0.95、−1.35 个百分点。排除收购方另有候选事件后仅余 102、52、25 组。存在其他交易、匹配前趋势差异及平台信息偏差，无法据此认定并购造成经营下滑。</p>
+<p>动态复核行业校正组合的中央 80% 经验区间。使用模拟日之前已披露的完整历史残差，至少 30 组。单年、两年累计、三年累计分别覆盖 2,107/2,558、1,012/1,274、360/489。三年覆盖约 73.6%，低于标称水平。该结果仅适用于单公司累计预测，不能替代两家公司并购概率的验证。</p></html>

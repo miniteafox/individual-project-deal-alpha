@@ -827,7 +827,7 @@
     font-size: 12px;
   }
 }
-</style>
+@media(max-width:650px){.modes{gap:2px}.modes a{font-size:14px;padding-inline:1px;white-space:nowrap}}@media(min-width:651px) and (max-width:800px){.modes{gap:6px}.modes a{font-size:14px;padding-inline:1px}} </style>
   <header>
     <nav>
       <div class="brand">
@@ -835,7 +835,7 @@
         Deal Alpha
       </div>
       <div class="modes">
-        <a id="sim-link" href="#simulate">并购模拟</a><a id="case-link" href="#cases">真实并购案例</a>
+        <a id="sim-link" href="#simulate">并购模拟</a><a id="case-link" href="#cases">真实并购案例</a><a href="models.html">模型检验</a>
       </div>
       <a href="backtest.html">历史回测报告 ↗</a>
     </nav>
@@ -984,7 +984,7 @@
   <p class="note" id="budgetStatus"></p>
 </details>
 <details class="box" id="scorePanel">
-  <summary>独立经营模型回测</summary>
+  <summary>独立经营模型回测 · 第三轮样本</summary><p class="note">下方为模拟器原样本。<a href="models.html">查看扩充后的 1,018 组三年回测和并购后表现 ↗</a></p>
   <div class="r3row">
     <select id="scope" aria-label="公司范围">
       <option value="all">全部可比公司</option>
