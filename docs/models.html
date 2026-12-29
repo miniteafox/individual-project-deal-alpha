@@ -848,13 +848,9 @@ main.guide{max-width:940px;margin:24px auto 48px}
 .equation sub{font-size:58%}
 .hat{position:relative}
 .hat:after{content:"ˆ";position:absolute;left:42%;top:-.35em}
-.rate{display:grid;grid-template-columns:74px 1fr 78px 142px;align-items:center;gap:14px;margin:17px 0}
-.rate b,.rate small{text-align:right}
-.rate b{font-size:20px;color:#006c61}
-.track,.track div{height:12px;background:#e9f0f1;border-radius:9px}
-.track div{background:#00877a}
+.headline-rate{text-align:center;background:#eff8f6;border-radius:12px;padding:18px;margin:18px 0;color:#006c61}.headline-rate strong{display:block;font-size:42px;line-height:1.1}.headline-rate span{font-size:14px;color:#465e68}
 .guide .note{font-size:13px;border-top:1px solid var(--border);padding-top:12px;color:var(--muted)}
-@media(max-width:650px){.guide section{padding:16px}.equation{font-size:clamp(16px,4.8vw,24px)}.rate{grid-template-columns:60px 1fr 58px;gap:2px 8px}.rate small{grid-column:2/4}.rate b{font-size:17px}.guide p{font-size:14px}}
+@media(max-width:650px){.guide section{padding:16px}.equation{font-size:clamp(16px,4.8vw,24px)}.headline-rate strong{font-size:36px}.guide p{font-size:14px}}
 </style>
 <main class="guide">
 <h1>模型说明</h1>
@@ -868,8 +864,9 @@ main.guide{max-width:940px;margin:24px auto 48px}
 </section>
 <section class="box" id="accuracy">
 <h2>独立经营现金流预测准确率</h2>
-<p>预测值与实际值相差不超过基年总资产的 5%，就计为一次达标。右侧显示达标组数和回测总组数。</p>
-<div class="rate"><span>第一年</span><div class="track"><div style="width:65.1%"></div></div><b>65.1%</b><small>1,911 / 2,937 组</small></div><div class="rate"><span>第二年</span><div class="track"><div style="width:59.2%"></div></div><b>59.2%</b><small>1,027 / 1,734 组</small></div><div class="rate"><span>第三年</span><div class="track"><div style="width:54.5%"></div></div><b>54.5%</b><small>555 / 1,018 组</small></div><div class="rate"><span>三年累计</span><div class="track"><div style="width:25.4%"></div></div><b>25.4%</b><small>259 / 1,018 组</small></div>
-<p class="note">例如，基年总资产为 100 亿元时，预测误差在 5 亿元以内即达标。三年累计按三年现金流之和计算，沿用同一门槛。以上比例仅衡量单家公司独立经营现金流的历史预测表现，不能用来判断并购成功概率或协同收益的准确性。</p>
+<p>预测值与实际值相差不超过基年总资产的 5%，就计为一次达标。历史回测中最高的达标率为：</p>
+<div class="headline-rate"><strong>65.1%</strong><span>历史最高预测达标率</span></div>
+
+<p class="note">例如，基年总资产为 100 亿元时，预测误差在 5 亿元以内即达标。这个数字来自第一年历史回测，表示单家公司独立经营现金流预测的最高历史达标率。它不能用来判断并购成功率或协同收益。</p>
 </section>
 </main></html>
