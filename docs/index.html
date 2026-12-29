@@ -835,7 +835,7 @@
         Deal Alpha
       </div>
       <div class="modes">
-        <a id="sim-link" href="#simulate">并购模拟</a><a id="case-link" href="#cases">真实并购案例</a><a href="models.html">模型检验</a>
+        <a id="sim-link" href="#simulate">并购模拟</a><a id="case-link" href="#cases">真实并购案例</a><a href="models.html">模型说明</a>
       </div>
       <a href="backtest.html">历史回测报告 ↗</a>
     </nav>
@@ -867,10 +867,10 @@
       <p id="status" role="status"></p>
     </section>
     <div id="results" hidden><div class="r3row">
-  <strong style="color:#007268">独立经营预测 · 等权混合模型</strong>
+  <strong style="color:#007268">独立经营预测</strong>
   <span id="standalone"></span>
   <button id="jumpBudget">按管理费用测算协同 ↓</button>
-  <button id="jumpScores">查看预测误差 ↓</button>
+  <a href="models.html#accuracy">查看预测准确率 ↗</a>
 </div>
 
       <div class="cards" aria-live="polite">
@@ -976,11 +976,6 @@
   </form>
   <p class="note" id="budgetStatus"></p>
 </details>
-<details class="box" id="scorePanel">
-<summary>等权混合模型 · 独立经营回测</summary>
-<p class="note">平均绝对误差按基年总资产折算，单位为百分点。每年 7 月 1 日回看单家公司，第一年为交割后的首个完整财年。不同期限的可用样本不同。</p>
-<div id="ranking"><div class="r3bar"><span>第一年</span><i style="background:#007268;width:30.34%"></i><b>5.06</b></div><div class="r3bar"><span>第二年</span><i style="background:#007268;width:36.71%"></i><b>6.12</b></div><div class="r3bar"><span>两年累计</span><i style="background:#007268;width:59.20%"></i><b>9.87</b></div><div class="r3bar"><span>第三年</span><i style="background:#007268;width:43.01%"></i><b>7.17</b></div><div class="r3bar"><span>三年累计</span><i style="background:#007268;width:95.42%"></i><b>15.90</b></div></div>
-<p class="note">第一年至第三年分别有 2,937、1,734、1,018 组记录。模型是在查看首轮结果后追加的探索方案，尚未通过独立盲测。上述误差不适用于协同收益或并购成功率。<a href="models.html">查看检验结果与历史基准 ↗</a></p></details>
 <details class="box" id="memo">
         <summary><h2>并购可行性分析报告</h2><span id="memoAction">展开</span></summary>
         <div class="between"><p class="note" id="memoMeta"></p><button onclick="window.print()">打印 / 保存 PDF</button></div>
@@ -1007,14 +1002,14 @@
           1 月 1 日前已披露的训练结果。输入包括总资产对数、经营现金流回报率及其变化、负债率和资产增长率。
         </p>
         <p>
-          经营现金流由梯度提升树（50%）、Huber 稳健回归（25%）、历史均值和中位数（各 12.5%）共同预测。统计值取基年及之前最多两期年报。模型按年度冻结，网页读取预先计算的预测值。总资产仍由稳健回归估计。历史合计按两家公司当年报表相加。交割当年只展示独立经营预测，协同从下一完整财年开始，每年固定，整合成本只扣一次。回报率为当年经营现金流除以期末总资产。
+          模型依据公司历史财务数据预测独立经营现金流。统计值取基年及之前最多两期年报。模型按年度冻结，网页读取预先计算的预测值。总资产仍由稳健回归估计。历史合计按两家公司当年报表相加。交割当年只展示独立经营预测，协同从下一完整财年开始，每年固定，整合成本只扣一次。回报率为当年经营现金流除以期末总资产。
         </p>
         <p>
           模拟假设全额并表，未模拟内部抵销、商誉、融资与交易对价。总资产为双方独立预测之和。行业和公司名称采用归档时点资料。协同与成本是自选情景，实际并购增量和合并报表准确率尚未验证。历史回测页评估的是收购方经营改善等独立任务。管理费用情景为费用乘削减比例和现金兑现率，再扣除年度新增支出。
         </p>
         <p>
           公司回测排除档案内发现疑似并购的窗口，仅展示交割日前已披露的结果。交割当年及基年距交割两年的情形为延伸估算，不适用标准三年回测。</p><p>
-          <a href="models.html">查看回测方法与数据</a>　<a href="accounts.csv"
+          <a href="models.html">查看模型说明与预测准确率</a>　<a href="accounts.csv"
             >下载历史年报数据</a
           >
         </p>
@@ -1201,7 +1196,7 @@ function cashModels(company, base, fit, year, lead) {
 }
 for (const [button, id] of [
   ["jumpBudget", "budget"],
-  ["jumpScores", "scorePanel"],
+
 ])
   el(button).onclick = () => {
     el(id).open = true;
@@ -1446,7 +1441,7 @@ el("budgetForm").onsubmit = (e) => {
       const put = (id,msg)=>el(id).textContent=msg;
       const pct = n => amount(n*100)+"%";
       const baseline = synergy===0 && cost===0;
-      put("memoMeta","等权混合模型"+"　·　"+a.name+" 拟收购 "+b.name+"　·　假设交割日 "+el("date").value+"　·　预测期 "+(year+1)+"—"+(year+3)+" 年");
+      put("memoMeta","经营现金流预测"+"　·　"+a.name+" 拟收购 "+b.name+"　·　假设交割日 "+el("date").value+"　·　预测期 "+(year+1)+"—"+(year+3)+" 年");
       put("verdict",baseline?"基准情景尚未计入协同与整合成本":net<0?"三年内协同不足以覆盖整合成本":net===0?"三年经营增量恰好持平":stress<=0?"经营增量为正，但对假设敏感":"组合压力下仍有正向经营增量");
       put("reason",baseline?"两家公司的现金流直接相加，无法据此判断合并收益。点击上方热力图，选择年协同和首年整合成本后，本报告会自动重算。":
         "按目标公司基年资产的 "+scenarioRate(synergy)+"% 计年协同、"+scenarioRate(cost)+"% 计首年整合成本，三年较独立经营合计变化 "+signed(net)+" 亿元。"+
