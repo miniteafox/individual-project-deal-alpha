@@ -1,62 +1,63 @@
-# Deal Alpha
+# Deal Alpha · 并购模拟与案例分析
 
-我的第一个 GitHub 仓库。
+**[打开并购模拟器](https://miniteafox.github.io/individual-project-deal-alpha/#simulate)**　·　[真实并购案例](https://miniteafox.github.io/individual-project-deal-alpha/#cases)　·　[模型说明](https://miniteafox.github.io/individual-project-deal-alpha/models.html)　·　[历史回测](https://miniteafox.github.io/individual-project-deal-alpha/backtest.html)　·　[数据与复算](docs/README.md)
 
-我在学数据分析与可视化，这是我的课程个人项目仓库。
+两家公司合并后，每年要多产生多少经营现金流，才能在三年内收回整合成本？
 
-## 项目介绍
+Deal Alpha 先用交割日前已披露的财报，分别预测两家公司独立经营时的现金流，再用两者之和作比较。你可以从 **1,035 家 A 股公司**中选择收购方和目标公司，在热力图上切换 42 组协同与成本假设，查看三年净增量。
 
-**并购消息的公告效应：一项基于事件研究法的探索性与预测性数据分析**
+[![并购模拟界面。左侧展示两家公司历史与预测现金流，右侧展示不同协同和成本组合下的三年净增量。](docs/simulation.png)](https://miniteafox.github.io/individual-project-deal-alpha/#simulate)
 
-本项目面向关注并购消息的学生投资者，研究并购公告前后收购方与被收购方的市场反应，并尝试用历史同类交易特征解释和估计公告后的超额收益。
+## 用默认案例试算
 
-作者：xing。
+1. 打开模拟器，保留**长电科技**和**华天科技**，假设交割日为 2026 年 12 月 15 日，点击「生成预测」。两家公司在 2027—2029 年独立经营的现金流预测合计为 **276.14 亿元**。
+2. 在热力图中选择年协同 **1%**、首年整合成本 **2%**。两项比例都以华天科技 2025 年末总资产 431.21 亿元为基数。
+3. 展开「并购可行性分析报告」，查看协同收益减半、整合成本超支 20% 同时发生时，结果如何变化。
 
-## 计划实现的功能
+| 假设情景 | 每年协同收益 | 一次性整合成本 | 三年净增量 |
+| --- | ---: | ---: | ---: |
+| 按所选假设兑现 | 4.31 亿元 | 8.62 亿元 | **+4.31 亿元** |
+| 协同减半且成本超支 | 2.16 亿元 | 10.35 亿元 | **−3.88 亿元** |
 
-- 使用事件研究法计算异常收益（AR）和累计异常收益（CAR），展示公告前后的市场反应。
-- 对比收购方与被收购方，以及不同支付方式、竞购情况和监管条件下的历史案例。
-- 探索交易规模、溢价率等特征与公告效应的关系，用交叉验证评估预测效果。
-- 使用 Streamlit 展示分析图表，并计划加入大语言模型辅助解读。
+**三年净增量 = 3 × 每年协同收益 − 首年整合成本**。按原始金额计算后再四舍五入。原情景下，每年协同收益达到约 2.87 亿元即可覆盖成本。
 
-## 数据与方法
+这是一次假设交易。净增量未折现，也未扣除交易对价和融资成本，不能据此判断收购价格是否合理。
 
-计划从公开行情渠道获取价格数据，从公司公告和 SEC 文件核对事件日期与交易特征；数据来源、事件窗口与缺失值处理方式将在实现时记录。历史案例与报告中的交易事实仍需逐项核验。
+## 如何看回测
 
-开题报告附录中的问卷数据为模拟数据，仅用于演示分析流程，不能作为真实用户调研证据。
+[现金流预测回测](https://miniteafox.github.io/individual-project-deal-alpha/method-r6.html)检验单家公司独立经营时的预测误差。首年 2,937 组预测中，1,911 组的绝对误差不超过基年总资产的 5%，达标率为 **65.1%**。这个比例不能用来推算并购成功率或协同兑现概率。
 
-## 当前状态与运行方式
+[并购后经营表现回测](https://miniteafox.github.io/individual-project-deal-alpha/backtest.html)考察收购方相对同行的经营变化。[案例库](https://miniteafox.github.io/individual-project-deal-alpha/#cases)另收录 340 条精选与公告档案、5,030 条平台待核记录。档案条数、已完成交易数和回测样本量各有不同。
 
-已接入原项目的案例、行情、事件研究结果和研究说明，提供公告效应、历史对照、预测与回测、结果解读、数据与方法五个页面区域。
+## 本地运行
 
-预测使用历史均值、Ridge 和浅层随机森林，按交易留一验证，华纳案独立留作样本外回测。目标方与收购方分别建模。使用三个公告期特征，事后审查时长和监管结果不进入预测。
+### 并购模拟器 · GitHub Pages
+
+网页和预计算数据在 [`gh-pages/docs`](https://github.com/miniteafox/individual-project-deal-alpha/tree/gh-pages/docs)。只需 Git 和 Python 3，无需安装模型依赖或配置密钥。
 
 ```bash
+git clone --depth 1 --branch gh-pages https://github.com/miniteafox/individual-project-deal-alpha.git deal-alpha-demo
+cd deal-alpha-demo
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+用浏览器打开 <http://127.0.0.1:8000/>。
+
+### 公告效应研究 · Streamlit
+
+`main` 分支保留了早期的[事件研究应用](app.py)。它比较收购方与被收购方在公告窗口的累计异常收益（CAR），并按交易逐笔留出做预测检验。以下命令适用于 macOS 和 Linux。
+
+```bash
+git clone --depth 1 --branch main https://github.com/miniteafox/individual-project-deal-alpha.git deal-alpha-study
+cd deal-alpha-study
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-AI 解读需在 Streamlit Secrets 配置 `OPENAI_API_KEY`，可选配置 `OPENAI_MODEL`。缺少密钥时显示规则解读。AI 联网生成尚需有效密钥验证。
+图表和规则解读可以直接使用。只有可选的 AI 解读需要在 Streamlit Secrets 中配置 `OPENAI_API_KEY`。请勿将密钥提交到仓库。
 
-原研究存在待核字段、部分复权口径不一致、估计窗污染和小样本局限。应用沿用原数据快照，不代表交易事实已重新核验。尚未校准预测区间。问卷为模拟数据。
+[数据与复算指南](docs/README.md)列出两套应用的数据文件、指标口径及三年累计误差的复算代码。
 
-## 仓库文件
-
-- `README.md`：项目介绍、进度和使用说明。
-- `.gitignore`：排除密钥、虚拟环境及缓存。
-- `app.py`：并购公告效应分析与预测应用。
-- `requirements.txt`：应用运行依赖。
-
-后续按数据获取、事件研究、预测评估、可视化应用的顺序逐步补充代码。本项目用于课程研究，输出不作为买卖建议。
-
-## 云端部署
-
-应用地址：https://xing84620-deal-alpha.streamlit.app
-
-部署仓库为 `xing84620-sketch/individual-project-deal-alpha`，分支为 `main`，入口为 `app.py`。依赖已从项目虚拟环境导出并锁定版本。
-
-更新应用后运行 `git add app.py requirements.txt README.md`、`git commit -m "更新应用"` 和 `git push origin main`，Streamlit Cloud 会自动更新。
-
-课程验收仍需本人使用手机流量访问应用，并将应用网址发送到课程群。
+《数据分析与可视化》个人课程项目，仅用于研究与教学演示。
